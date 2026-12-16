@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11111b">
+    <meta name="description" content="A colorful little arcade packed with free browser games.">
+    <title>Playroom — your browser arcade</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Playroom home">
+          <span class="brand-mark">P</span>
+          <span>playroom<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation">
+          <a class="active" href="#games">Explore</a>
+          <a href="#popular">Popular</a>
+          <a href="#recent">New &amp; fun</a>
+        </nav>
+        <div class="top-actions">
+          <label class="search-wrap" for="game-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="game-search" type="search" placeholder="Find a game..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <button class="avatar" id="favorites-button" aria-label="Show saved games" title="Saved games">♡</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span> YOUR NEXT FAVORITE IS HERE</div>
+            <h1 id="hero-title">A little play<br>goes a <span>long way.</span></h1>
+            <p>Jump into quick games, big challenges, and everything in between. No downloads. Just press play.</p>
+            <a class="primary-button" href="#games">Explore all games <span aria-hidden="true">↗</span></a>
+            <div class="hero-proof"><span class="proof-avatars">🎮 🕹️ ✨</span><span>Good games. Good vibes. All free.</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-spark spark-one">✦</div>
+            <div class="hero-spark spark-two">✳</div>
+            <div class="hero-tile tile-main">🪐<span>PLAY</span></div>
+            <div class="hero-tile tile-small tile-pink">🎲</div>
+            <div class="hero-tile tile-small tile-yellow">👾</div>
+            <div class="hero-tile tile-small tile-blue">🧩</div>
+            <div class="hero-tile tile-small tile-green">🚀</div>
+            <div class="hero-caption">YOUR MINI<br>ESCAPE</div>
+          </div>
+          <div class="hero-bottom">
+            <span>✦ &nbsp; LITTLE GAMES, BIG MOOD</span>
+            <span>SCROLL TO EXPLORE &nbsp; ↓</span>
+          </div>
+        </section>
+
+        <section class="featured-section" id="popular">
+          <div class="section-heading">
+            <div><span class="section-kicker">HAND-PICKED FOR YOU</span><h2>Today’s picks <span class="heading-emoji">✦</span></h2></div>
+            <button class="text-button" data-filter="Popular">See all picks <span>→</span></button>
+          </div>
+          <div class="featured-grid" id="featured-games"></div>
+        </section>
+
+        <section class="catalog-section" id="games">
+          <div class="section-heading catalog-heading">
+            <div><span class="section-kicker">THE GOOD STUFF</span><h2>Find your next game</h2></div>
+            <span class="game-count" id="game-count"></span>
+          </div>
+          <div class="catalog-layout">
+            <aside class="sidebar" aria-label="Game categories">
+              <span class="sidebar-title">BROWSE BY</span>
+              <button class="category-button selected" data-filter="All"><span>✧</span> All games <span class="category-count">24</span></button>
+              <button class="category-button" data-filter="Arcade"><span>👾</span> Arcade <span class="category-count">6</span></button>
+              <button class="category-button" data-filter="Puzzle"><span>🧩</span> Puzzle <span class="category-count">6</span></button>
+              <button class="category-button" data-filter="Casual"><span>☁️</span> Casual <span class="category-count">6</span></button>
+              <button class="category-button" data-filter="Brain"><span>🧠</span> Brain games <span class="category-count">6</span></button>
+              <div class="sidebar-note"><span>✨</span><p><strong>Good things take breaks.</strong><br>Stretch, sip some water, then keep playing.</p></div>
+            </aside>
+            <div class="catalog-content">
+              <div class="filter-row">
+                <div class="filter-tabs" role="group" aria-label="Sort games">
+                  <button class="sort-button active" data-sort="Featured">Featured</button>
+                  <button class="sort-button" data-sort="Popular">Popular</button>
+                  <button class="sort-button" data-sort="New">New</button>
+                </div>
+                <label class="select-wrap"><span class="sr-only">Filter by game type</span>
+                  <select id="type-filter"><option value="All">All types</option><option>Arcade</option><option>Puzzle</option><option>Casual</option><option>Brain</option></select>
+                </label>
+              </div>
+              <div class="game-grid" id="game-grid"></div>
+              <div class="empty-state" id="empty-state" hidden>
+                <span>🔎</span><h3>No games found</h3><p>Try a different search or category.</p>
+                <button class="text-button" id="clear-filters">Clear filters</button>
+              </div>
+              <button class="load-more" id="load-more">You’re all caught up <span>✦</span></button>
+            </div>
+          </div>
+        </section>
+        <section class="bottom-banner" id="recent">
+          <div><span class="banner-icon">🎉</span><div><strong>Ready, player one?</strong><p>Pick a game. Make yourself at home.</p></div></div>
+          <a href="#games">Let’s play <span>→</span></a>
+        </section>
+      </main>
+      <footer><a class="brand footer-brand" href="#"><span class="brand-mark">P</span><span>playroom<span class="brand-dot">.</span></span></a><span>A cozy corner of the internet for your next little break.</span><span>Made for fun <span class="footer-heart">♥</span></span></footer>
+    </div>
+
+    <dialog class="game-dialog" id="game-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-top">
+        <div class="dialog-brand"><span class="brand-mark">P</span><span>playroom<span class="brand-dot">.</span></span></div>
+        <button class="close-button" id="close-game" aria-label="Close game">×</button>
+      </div>
+      <div class="dialog-content">
+        <div class="dialog-heading"><div><span class="section-kicker" id="dialog-category">ARCADE</span><h2 id="dialog-title">Game title</h2></div><button class="save-button" id="save-game">♡ <span>Save</span></button></div>
+        <div class="game-stage" id="game-stage"></div>
+      </div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
