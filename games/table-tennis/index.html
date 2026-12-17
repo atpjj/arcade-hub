@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.01, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Table Tennis Ultimate Tournament</title>
+  <base href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@15e2f1ef1cdb3e96610c02c454d29b19c9392f70/table%20tennis%20cn/">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #10191f; }
+    #canvas-wrapper { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+    #canvas { display: block; width: 100%; height: 100%; border: 0; outline: 0; touch-action: none; }
+  </style>
+  <script src="webfontloader.js"></script>
+  <script>
+    WebFont.load({
+      google: {
+        families: ["BenchNine", "Bangers", "Mouse Memoirs", "PT Sans Narrow", "Russo One", "Mada"]
+      }
+    });
+  </script>
+  <script>
+    var dataLayer = {
+      extGameName: "Table Tennis Ultimate Tournament",
+      extCountry: "EN"
+    };
+  </script>
+  <script src="Bootstrap.js"></script>
+</head>
+<body>
+  <div id="canvas-wrapper">
+    <canvas id="canvas" aria-label="Table Tennis Ultimate Tournament"></canvas>
+  </div>
+  <script src="TweenMax.min.js"></script>
+  <script src="Howler.min.js"></script>
+  <script src="VisibilityManager.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

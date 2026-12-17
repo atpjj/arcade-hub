@@ -1,4 +1,5 @@
 const games = [
+  { id: "tabletennis", title: "Table Tennis Ultimate Tournament", category: "Arcade", emoji: "🏓", color: "#254f70", players: "1 player", rating: "4.8", popular: 98, fresh: 1, description: "Step up to the table and serve your way to the finals." },
   { id: "monkeymart", title: "Monkey Mart", category: "Arcade", emoji: "🍌", color: "#355c39", players: "1 player", rating: "4.9", popular: 100, fresh: 0, description: "Grow your little shop and keep the customers smiling." },
   { id: "snake", title: "Neon Snake", category: "Arcade", emoji: "🐍", color: "#292044", players: "1 player", rating: "4.9", popular: 99, fresh: 1, description: "One more bite. One more turn." },
   { id: "memory", title: "Memory Garden", category: "Puzzle", emoji: "🌷", color: "#38243c", players: "1 player", rating: "4.8", popular: 96, fresh: 3, description: "Find the matching pairs." },
@@ -95,7 +96,7 @@ function renderCatalog() {
 }
 
 function renderFeatured() {
-  const featured = [games.find((game) => game.id === "monkeymart"), games.find((game) => game.id === "market"), games.find((game) => game.id === "breakout")];
+  const featured = [games.find((game) => game.id === "monkeymart"), games.find((game) => game.id === "market"), games.find((game) => game.id === "tabletennis")];
   featuredGrid.innerHTML = featured.map((game) => `<article class="feature-card" data-title="${game.title}" tabindex="0" role="button" aria-label="Play ${game.title}">
     <span class="feature-art" aria-hidden="true">${game.emoji}</span>
     <div class="feature-info"><span class="feature-tag">${game.category} · ★ ${game.rating}</span><h3>${game.title}</h3><p>${game.description}</p></div>
@@ -169,6 +170,7 @@ function addStatus(panel) {
 }
 
 function runGame(id, panel) {
+  if (id === "tabletennis") return runTableTennis(panel);
   if (id === "monkeymart") return runMonkeyMart(panel);
   if (id === "market") return runMarket(panel);
   if (id === "tap") return runTap(panel);
@@ -187,12 +189,30 @@ function runGame(id, panel) {
 }
 
 function runMonkeyMart(panel) {
-  setPanel(panel, "Monkey Mart", "Loading the full game in your browser — no download needed.");
-  panel.classList.add("monkey-panel");
+  return runEmbeddedGame(panel, {
+    title: "Monkey Mart",
+    instruction: "Loading the full game in your browser — no download needed.",
+    url: "./games/monkey-mart/index.html",
+    credit: "Game credit: Monkey Mart · shared via Ultimate Game Stash"
+  });
+}
+
+function runTableTennis(panel) {
+  return runEmbeddedGame(panel, {
+    title: "Table Tennis Ultimate Tournament",
+    instruction: "Loading the full game in your browser — no download needed.",
+    url: "./games/table-tennis/index.html",
+    credit: "Game credit: Table Tennis Ultimate Tournament · shared via Ultimate Game Stash"
+  });
+}
+
+function runEmbeddedGame(panel, game) {
+  setPanel(panel, game.title, game.instruction);
+  panel.classList.add("embedded-game-panel");
   const frame = document.createElement("iframe");
-  frame.className = "monkey-frame";
-  frame.title = "Monkey Mart game";
-  frame.src = "https://cdn.jsdelivr.net/gh/atpjj/arcade-hub@main/games/monkey-mart/index.html";
+  frame.className = "embedded-game-frame";
+  frame.title = `${game.title} game`;
+  frame.src = game.url;
   frame.referrerPolicy = "no-referrer";
   frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-pointer-lock allow-fullscreen");
   frame.allowFullscreen = true;
@@ -200,7 +220,7 @@ function runMonkeyMart(panel) {
 
   const credit = document.createElement("p");
   credit.className = "game-credit";
-  credit.textContent = "Game credit: Monkey Mart · shared via Ultimate Game Stash";
+  credit.textContent = game.credit;
   panel.append(frame, credit);
   gameCleanup = () => {
     frame.src = "about:blank";
