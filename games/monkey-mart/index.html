@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Monkey Mart</title>
+  <base href="https://cdn.jsdelivr.net/gh/lol/monkey-mart-mobile@89836e4c54e87739ace84f6fe801b423185cc51d/">
+  <style>
+    * { box-sizing: border-box; }
+    html, body, #app-container, #canvas-container, #canvas {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+    html, body { position: fixed; inset: 0; background: #00bb61; }
+    #app-container, #canvas-container { position: absolute; inset: 0; }
+    #canvas { display: block; outline: none; border: 0; background: #00bb61; }
+  </style>
+</head>
+<body>
+  <div id="app-container">
+    <div id="canvas-container">
+      <canvas id="canvas" tabindex="1" width="960" height="640" aria-label="Monkey Mart"></canvas>
+    </div>
+  </div>
+  <script src="dmloader.js"></script>
+  <script>
+    const extraParams = {
+      archive_location_filter: (path) => `archive${path}`,
+      engine_arguments: ["--verify-graphics-calls=false"],
+      custom_heap_size: 134217728,
+      full_screen_container: "#canvas-container",
+      disable_context_menu: true
+    };
+
+    Module.INITIAL_MEMORY = extraParams.custom_heap_size;
+    Module.locateFile = (path, scriptDirectory) => {
+      if (["dmengine.wasm", "dmengine_release.wasm", "dmengine_headless.wasm"].includes(path)) {
+        path = "MonkeyMart.wasm";
+      }
+      return scriptDirectory + path;
+    };
+    Module.onRuntimeInitialized = () => Module.runApp("canvas", extraParams);
+
+    function resizeCanvas() {
+      const canvas = document.getElementById("canvas");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("orientationchange", resizeCanvas);
+    resizeCanvas();
+
+    EngineLoader.stream_wasm = false;
+    EngineLoader.load("canvas", "MonkeyMart");
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+Monkey Mart
+
+Game build: Monkey Mart, shared via Ultimate Game Stash.
+The source site's permission notice allowing use on personal websites was
+provided by the site owner. The game build and its assets remain the work of
+their respective creators.
+
+The local HTML wrapper loads the game runtime and assets from the pinned
+jsDelivr URL in index.html. Third-party ad and analytics scripts from the
+provided wrapper have intentionally not been included.

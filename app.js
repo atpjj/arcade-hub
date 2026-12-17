@@ -1,4 +1,5 @@
 const games = [
+  { id: "monkeymart", title: "Monkey Mart", category: "Arcade", emoji: "🍌", color: "#355c39", players: "1 player", rating: "4.9", popular: 100, fresh: 0, description: "Grow your little shop and keep the customers smiling." },
   { id: "snake", title: "Neon Snake", category: "Arcade", emoji: "🐍", color: "#292044", players: "1 player", rating: "4.9", popular: 99, fresh: 1, description: "One more bite. One more turn." },
   { id: "memory", title: "Memory Garden", category: "Puzzle", emoji: "🌷", color: "#38243c", players: "1 player", rating: "4.8", popular: 96, fresh: 3, description: "Find the matching pairs." },
   { id: "market", title: "Market Meadow", category: "Casual", emoji: "🍌", color: "#234634", players: "1 player", rating: "5.0", popular: 99, fresh: 1, description: "Grow fruit, stock your stall, and build a happy little shop." },
@@ -94,7 +95,7 @@ function renderCatalog() {
 }
 
 function renderFeatured() {
-  const featured = [games[0], games[1], games.find((game) => game.id === "breakout")];
+  const featured = [games.find((game) => game.id === "monkeymart"), games.find((game) => game.id === "market"), games.find((game) => game.id === "breakout")];
   featuredGrid.innerHTML = featured.map((game) => `<article class="feature-card" data-title="${game.title}" tabindex="0" role="button" aria-label="Play ${game.title}">
     <span class="feature-art" aria-hidden="true">${game.emoji}</span>
     <div class="feature-info"><span class="feature-tag">${game.category} · ★ ${game.rating}</span><h3>${game.title}</h3><p>${game.description}</p></div>
@@ -168,6 +169,7 @@ function addStatus(panel) {
 }
 
 function runGame(id, panel) {
+  if (id === "monkeymart") return runMonkeyMart(panel);
   if (id === "market") return runMarket(panel);
   if (id === "tap") return runTap(panel);
   if (id === "whack") return runWhack(panel);
@@ -182,6 +184,27 @@ function runGame(id, panel) {
   if (id === "quiz") return runQuiz(panel);
   if (id === "snake") return runSnake(panel);
   if (id === "merge") return runMerge(panel);
+}
+
+function runMonkeyMart(panel) {
+  setPanel(panel, "Monkey Mart", "Loading the full game in your browser — no download needed.");
+  panel.classList.add("monkey-panel");
+  const frame = document.createElement("iframe");
+  frame.className = "monkey-frame";
+  frame.title = "Monkey Mart game";
+  frame.src = "https://cdn.jsdelivr.net/gh/atpjj/arcade-hub@main/games/monkey-mart/index.html";
+  frame.referrerPolicy = "no-referrer";
+  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-pointer-lock allow-fullscreen");
+  frame.allowFullscreen = true;
+  frame.setAttribute("allow", "fullscreen; gamepad");
+
+  const credit = document.createElement("p");
+  credit.className = "game-credit";
+  credit.textContent = "Game credit: Monkey Mart · shared via Ultimate Game Stash";
+  panel.append(frame, credit);
+  gameCleanup = () => {
+    frame.src = "about:blank";
+  };
 }
 
 function runMarket(panel) {

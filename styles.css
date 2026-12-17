@@ -186,6 +186,9 @@ footer { min-height: 69px; display: flex; align-items: center; justify-content: 
 .market-panel { width: 100%; max-width: 560px; }
 .market-canvas { width: 100%; height: auto; overflow: hidden; border: 1px solid #ffffff22; border-radius: 12px; box-shadow: 0 18px 42px #08080d75; }
 .market-status { margin-top: 9px; color: #b6efbf; }
+.monkey-panel { width: 100%; max-width: 900px; }
+.monkey-frame { display: block; width: 100%; height: min(64vh,560px); min-height: 260px; border: 0; border-radius: 12px; background: #00bb61; box-shadow: 0 18px 42px #08080d75; }
+.game-credit { margin: 10px 0 0; color: #8e8d9a; font-size: 10px; text-align: center; }
 .market-upgrades { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .market-upgrades .game-button { min-height: 34px; padding: 7px 10px; font-size: 10px; }
 .game-button:disabled { opacity: .66; cursor: default; }
@@ -245,6 +248,10 @@ footer { min-height: 69px; display: flex; align-items: center; justify-content: 
   .game-dialog:has(.market-panel) { width: calc(100% - 12px); max-height: 96vh; }
   .game-dialog:has(.market-panel) .dialog-content { padding: 14px; }
   .game-dialog:has(.market-panel) .game-stage { padding: 10px; }
+  .game-dialog:has(.monkey-panel) { width: calc(100% - 12px); max-height: 96vh; }
+  .game-dialog:has(.monkey-panel) .dialog-content { padding: 14px; }
+  .game-dialog:has(.monkey-panel) .game-stage { padding: 10px; }
+  .monkey-frame { height: 66vh; min-height: 260px; }
   .market-panel .game-instructions { margin-bottom: 10px; font-size: 11px; }
   .market-upgrades { display: none; }
   .market-dpad { display: grid; grid-template-columns: repeat(3,39px); grid-template-rows: repeat(2,34px); justify-content: center; gap: 4px; margin: 7px 0 0; }
