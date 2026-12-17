@@ -1,4 +1,5 @@
 const games = [
+  { id: "icedodo", title: "Ice Dodo", category: "Arcade", emoji: "🐦", color: "#355d86", players: "1 player", rating: "4.9", popular: 99, fresh: 1, description: "Dodge, jump, and race through a huge collection of 3D obstacle courses." },
   { id: "tabletennis", title: "Table Tennis Ultimate Tournament", category: "Arcade", emoji: "🏓", color: "#254f70", players: "1 player", rating: "4.8", popular: 98, fresh: 1, description: "Step up to the table and serve your way to the finals." },
   { id: "snake", title: "Neon Snake", category: "Arcade", emoji: "🐍", color: "#292044", players: "1 player", rating: "4.9", popular: 99, fresh: 1, description: "One more bite. One more turn." },
   { id: "memory", title: "Memory Garden", category: "Puzzle", emoji: "🌷", color: "#38243c", players: "1 player", rating: "4.8", popular: 96, fresh: 3, description: "Find the matching pairs." },
@@ -95,7 +96,7 @@ function renderCatalog() {
 }
 
 function renderFeatured() {
-  const featured = [games.find((game) => game.id === "market"), games.find((game) => game.id === "tabletennis"), games.find((game) => game.id === "breakout")];
+  const featured = [games.find((game) => game.id === "icedodo"), games.find((game) => game.id === "market"), games.find((game) => game.id === "tabletennis")];
   featuredGrid.innerHTML = featured.map((game) => `<article class="feature-card" data-title="${game.title}" tabindex="0" role="button" aria-label="Play ${game.title}">
     <span class="feature-art" aria-hidden="true">${game.emoji}</span>
     <div class="feature-info"><span class="feature-tag">${game.category} · ★ ${game.rating}</span><h3>${game.title}</h3><p>${game.description}</p></div>
@@ -169,6 +170,7 @@ function addStatus(panel) {
 }
 
 function runGame(id, panel) {
+  if (id === "icedodo") return runIceDodo(panel);
   if (id === "tabletennis") return runTableTennis(panel);
   if (id === "monkeymart") return runMonkeyMart(panel);
   if (id === "market") return runMarket(panel);
@@ -202,6 +204,15 @@ function runTableTennis(panel) {
     instruction: "Loading the full game in your browser — no download needed.",
     url: "./games/table-tennis/index.html",
     credit: "Game credit: Table Tennis Ultimate Tournament · shared via Ultimate Game Stash"
+  });
+}
+
+function runIceDodo(panel) {
+  return runEmbeddedGame(panel, {
+    title: "Ice Dodo",
+    instruction: "Loading the 3D obstacle course in your browser — no download needed.",
+    url: "./games/ice-dodo/index.html",
+    credit: "Game credit: Ice Dodo · by Seojoon Yeon / Onionfist Studio · shared via Ultimate Game Stash"
   });
 }
 
