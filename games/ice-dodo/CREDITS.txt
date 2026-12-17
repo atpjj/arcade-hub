@@ -1,0 +1,9 @@
+Ice Dodo
+
+Game: Ice Dodo
+Original developer: Seojoon Yeon / Onionfist Studio
+Source wrapper and assets: pinned copy of the shared game build.
+Provided through Ultimate Game Stash.
+
+The bundled build is served locally from this repository; no external
+game asset CDN is required.
