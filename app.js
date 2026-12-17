@@ -205,6 +205,9 @@ function runMarket(panel) {
   panel.append(canvas, status, upgradeRow, tip);
 
   const ctx = canvas.getContext("2d");
+  canvas.width = 1120;
+  canvas.height = 720;
+  ctx.scale(2, 2);
   const tile = 40;
   const state = {
     player: { x: 6, y: 6, drawX: 6, drawY: 6, facing: 1 },
@@ -237,164 +240,448 @@ function runMarket(panel) {
 
   function drawPlant(plot, index) {
     const x = plot.x * tile + 20;
-    const y = plot.y * tile + 24;
-    ctx.fillStyle = "#183c35";
+    const y = 40 + plot.y * tile + 24;
+    const soil = ctx.createRadialGradient(x, y + 7, 2, x, y + 7, 24);
+    soil.addColorStop(0, "#71503c");
+    soil.addColorStop(1, "#9d7650");
+    ctx.fillStyle = "#467b4f";
     ctx.beginPath();
-    ctx.ellipse(x, y + 7, 17, 7, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, y + 11, 23, 12, 0, 0, Math.PI * 2);
     ctx.fill();
-    for (let leaf = 0; leaf < 5; leaf++) {
+    ctx.fillStyle = soil;
+    ctx.beginPath();
+    ctx.ellipse(x, y + 8, 19, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#c59b67";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, y + 8, 19, 8, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    for (let leaf = 0; leaf < 7; leaf++) {
       ctx.save();
       ctx.translate(x, y);
-      ctx.rotate((leaf / 5) * Math.PI * 2);
-      ctx.fillStyle = leaf % 2 ? "#4ca76e" : "#6ac77e";
+      ctx.rotate((leaf / 7) * Math.PI * 2 + index * .15);
+      const leafGradient = ctx.createLinearGradient(0, -18, 7, 5);
+      leafGradient.addColorStop(0, leaf % 2 ? "#b3e779" : "#8fe078");
+      leafGradient.addColorStop(1, leaf % 2 ? "#4caa66" : "#349268");
+      ctx.fillStyle = leafGradient;
       ctx.beginPath();
-      ctx.ellipse(0, -8, 5, 11, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -8, 6, 14, -.25, 0, Math.PI * 2);
       ctx.fill();
+      ctx.strokeStyle = "#d0f09b88";
+      ctx.lineWidth = .8;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -17);
+      ctx.stroke();
       ctx.restore();
     }
     if (plot.ripe) {
       const color = fruitPalette[index % fruitPalette.length];
-      [[-6, -8], [5, -12], [0, -1]].forEach(([dx, dy], fruitIndex) => {
-        ctx.fillStyle = color;
+      [[-9, -11], [7, -15], [2, -3], [-5, -1]].forEach(([dx, dy], fruitIndex) => {
+        const fruitY = y + dy + Math.sin(state.animation * 4 + fruitIndex) * 1.5;
+        ctx.fillStyle = "#42333b55";
         ctx.beginPath();
-        ctx.arc(x + dx, y + dy + Math.sin(state.animation * 4 + fruitIndex) * 1.5, 4.5, 0, Math.PI * 2);
+        ctx.ellipse(x + dx, fruitY + 2, 5, 3, 0, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "#b8ec9b";
-        ctx.fillRect(x + dx, y + dy - 5, 2, 3);
+        const fruitGradient = ctx.createRadialGradient(x + dx - 2, fruitY - 2, 1, x + dx, fruitY, 8);
+        fruitGradient.addColorStop(0, "#fff3bb");
+        fruitGradient.addColorStop(.28, color);
+        fruitGradient.addColorStop(1, index % 2 ? "#d46d63" : "#d59747");
+        ctx.fillStyle = fruitGradient;
+        ctx.beginPath();
+        ctx.ellipse(x + dx, fruitY, 5.5, 7, fruitIndex % 2 ? .35 : -.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#5c9b57";
+        ctx.beginPath();
+        ctx.ellipse(x + dx + 2, fruitY - 7, 3.5, 1.6, -.55, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff99";
+        ctx.beginPath();
+        ctx.arc(x + dx - 1.8, fruitY - 2, 1, 0, Math.PI * 2);
+        ctx.fill();
       });
     } else {
-      ctx.fillStyle = "#a9c985";
+      ctx.strokeStyle = "#65ad68";
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(x, y - 2, 3, 0, Math.PI * 2);
+      ctx.moveTo(x, y + 5);
+      ctx.quadraticCurveTo(x - 1, y - 4, x, y - 9);
+      ctx.stroke();
+      ctx.fillStyle = "#a3db7b";
+      ctx.beginPath();
+      ctx.ellipse(x - 4, y - 4, 5, 2.5, -.6, 0, Math.PI * 2);
+      ctx.ellipse(x + 4, y - 7, 5, 2.5, .6, 0, Math.PI * 2);
       ctx.fill();
     }
   }
 
   function drawCustomer(customer, index) {
-    const bob = Math.sin(state.animation * 5 + index) * 2;
+    const bob = Math.sin(state.animation * 5 + index) * 1.5;
     const x = customer.x * tile + 20;
-    const y = customer.y * tile + 20 + bob;
-    ctx.fillStyle = "#16192845";
+    const y = 40 + customer.y * tile + 20 + bob;
+    ctx.fillStyle = "#263b3544";
     ctx.beginPath();
-    ctx.ellipse(x, y + 13, 11, 4, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, y + 15, 11, 4, 0, 0, Math.PI * 2);
     ctx.fill();
-    roundedRect(x - 9, y - 1, 18, 15, 6, customer.color);
-    ctx.fillStyle = "#ffd7b3";
+    ctx.fillStyle = "#453d50";
     ctx.beginPath();
-    ctx.arc(x, y - 7, 7, 0, Math.PI * 2);
+    ctx.ellipse(x - 4, y + 14, 4, 2, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 4, y + 14, 4, 2, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#443248";
+    ctx.strokeStyle = "#ffd2ae";
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.arc(x - 2, y - 8, 1, 0, Math.PI * 2);
-    ctx.arc(x + 2, y - 8, 1, 0, Math.PI * 2);
+    ctx.moveTo(x - 8, y + 1); ctx.lineTo(x - 12, y + 8);
+    ctx.moveTo(x + 8, y + 1); ctx.lineTo(x + 12, y + 7);
+    ctx.stroke();
+    const body = ctx.createLinearGradient(x - 9, y, x + 9, y + 14);
+    body.addColorStop(0, "#fff0d3");
+    body.addColorStop(.18, customer.color);
+    body.addColorStop(1, customer.color);
+    roundedRect(x - 9, y - 1, 18, 16, 7, body);
+    ctx.fillStyle = "#ffe0c5";
+    ctx.beginPath();
+    ctx.ellipse(x, y - 7, 7.5, 8, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = ["#583b39", "#402d48", "#805342", "#343849"][index % 4];
+    ctx.beginPath();
+    ctx.ellipse(x, y - 12, 8, 5, 0, Math.PI, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#44344a";
+    ctx.beginPath();
+    ctx.arc(x - 2.5, y - 7, .8, 0, Math.PI * 2);
+    ctx.arc(x + 2.5, y - 7, .8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#cf8877";
+    ctx.lineWidth = .8;
+    ctx.beginPath();
+    ctx.arc(x, y - 4, 2, .15, Math.PI - .15);
+    ctx.stroke();
+    roundedRect(x + 7, y + 4, 7, 9, 2, "#c98f59");
     if (customer.state === "waiting") {
-      roundedRect(x - 13, y - 27, 26, 13, 6, "#fff8df");
-      ctx.fillStyle = "#6b644f";
-      ctx.font = "700 9px sans-serif";
+      ctx.fillStyle = "#00000020";
+      ctx.beginPath();
+      ctx.ellipse(x, y - 26, 17, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+      roundedRect(x - 15, y - 34, 30, 18, 8, "#fff9e9");
+      ctx.fillStyle = "#f4d38b";
+      ctx.beginPath();
+      ctx.moveTo(x - 4, y - 17); ctx.lineTo(x, y - 12); ctx.lineTo(x + 3, y - 18);
+      ctx.fill();
+      ctx.fillStyle = "#756347";
+      ctx.font = "700 10px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(state.stock ? "🍌" : "…", x, y - 18);
+      ctx.fillText(state.stock ? "6  ✦" : "…", x, y - 22);
     }
   }
 
   function drawPlayer() {
     const x = state.player.drawX * tile + 20;
-    const y = state.player.drawY * tile + 20;
-    const bob = Math.sin(state.animation * 9) * (Math.abs(state.player.x - state.player.drawX) + Math.abs(state.player.y - state.player.drawY) > .05 ? 2 : .5);
-    ctx.fillStyle = "#15162850";
+    const y = 40 + state.player.drawY * tile + 20;
+    const bob = Math.sin(state.animation * 9) * (Math.abs(state.player.x - state.player.drawX) + Math.abs(state.player.y - state.player.drawY) > .05 ? 1.5 : .35);
+    ctx.fillStyle = "#263b3550";
     ctx.beginPath();
-    ctx.ellipse(x, y + 14, 12, 4, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, y + 16, 12, 4, 0, 0, Math.PI * 2);
     ctx.fill();
-    roundedRect(x - 10, y - 2 + bob, 20, 17, 6, "#9d83eb");
-    ctx.fillStyle = "#ffdab5";
+    ctx.fillStyle = "#403b55";
     ctx.beginPath();
-    ctx.arc(x, y - 9 + bob, 8, 0, Math.PI * 2);
+    ctx.ellipse(x - 4, y + 14, 4, 2, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 4, y + 14, 4, 2, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#523a4c";
+    roundedRect(x - 12, y + 1 + bob, 24, 16, 7, "#6088bd");
+    roundedRect(x - 13, y - 1 + bob, 7, 12, 3, "#eebd9d");
+    roundedRect(x + 6, y - 1 + bob, 7, 12, 3, "#eebd9d");
+    roundedRect(x - 13, y - 1 + bob, 6, 11, 3, "#eda95e");
+    ctx.fillStyle = "#ffdfc2";
     ctx.beginPath();
-    ctx.arc(x, y - 13 + bob, 8, Math.PI, Math.PI * 2);
+    ctx.ellipse(x, y - 8 + bob, 8, 9, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#382e45";
+    ctx.fillStyle = "#5e4542";
     ctx.beginPath();
-    ctx.arc(x + state.player.facing * 3, y - 9 + bob, 1.2, 0, Math.PI * 2);
+    ctx.ellipse(x, y - 14 + bob, 9, 5, 0, Math.PI, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = "#f5c955";
+    ctx.beginPath();
+    ctx.ellipse(x, y - 13 + bob, 13, 2.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#493a48";
+    ctx.beginPath();
+    ctx.arc(x + state.player.facing * 3, y - 8 + bob, 1.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#bd7568";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(x + state.player.facing * 1.5, y - 5 + bob, 2, .2, Math.PI - .2);
+    ctx.stroke();
+    roundedRect(x + 6, y + 4 + bob, 8, 10, 3, "#9b6b4c");
+    roundedRect(x + 8, y + 6 + bob, 4, 3, 1.5, "#f5d485");
     if (state.carried > 0) {
-      ctx.font = "14px sans-serif";
+      ctx.font = "13px sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("🍌".repeat(Math.min(state.carried, 3)), x, y - 27 + bob);
     }
   }
 
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    sky.addColorStop(0, "#a9e3d3");
-    sky.addColorStop(1, "#72bd91");
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    for (let row = 0; row < 8; row++) {
-      for (let column = 0; column < 14; column++) {
-        const x = column * tile;
-        const y = 40 + row * tile;
-        ctx.fillStyle = (row + column) % 2 ? "#b9d99b" : "#c4dfa5";
-        ctx.fillRect(x, y, tile, tile);
-        ctx.fillStyle = "#ffffff14";
-        ctx.fillRect(x + 3, y + 3, 2, 2);
-      }
-    }
-    roundedRect(0, 0, 560, 39, 0, "#283249");
-    ctx.fillStyle = "#f9f4e8";
-    ctx.font = "700 13px sans-serif";
-    ctx.textAlign = "left";
-    ctx.fillText(`🍌 ${state.carried}   🧺 ${state.stock}/${state.capacity}   🪙 ${state.coins}`, 15, 25);
-    ctx.textAlign = "right";
-    ctx.fillStyle = "#d9d3f0";
-    ctx.fillText(`SOLD ${state.sales} / 20`, 545, 25);
+  function drawTree(x, y, scale = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#456c45";
+    ctx.beginPath();
+    ctx.ellipse(0, 9, 15, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    roundedRect(-4, -2, 8, 20, 4, "#966342");
+    [[-9, -8, 13, "#4d9b62"], [5, -12, 14, "#70b86d"], [0, -22, 14, "#8bc975"], [-12, -19, 9, "#69ad65"], [12, -20, 9, "#62a765"]].forEach(([leafX, leafY, radius, color]) => {
+      ctx.fillStyle = "#345f49";
+      ctx.beginPath();
+      ctx.arc(leafX + 1, leafY + 2, radius, 0, Math.PI * 2);
+      ctx.fill();
+      const leaf = ctx.createRadialGradient(leafX - 4, leafY - 5, 1, leafX, leafY, radius);
+      leaf.addColorStop(0, "#c4e98b");
+      leaf.addColorStop(.5, color);
+      leaf.addColorStop(1, "#3d895a");
+      ctx.fillStyle = leaf;
+      ctx.beginPath();
+      ctx.arc(leafX, leafY, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff48";
+      ctx.beginPath();
+      ctx.arc(leafX - 4, leafY - 4, 2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
 
-    roundedRect(20, 68, 160, 185, 15, "#3d7755");
-    roundedRect(25, 73, 150, 175, 12, "#548c5e");
+  function drawFlower(x, y, color, size = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(size, size);
+    ctx.strokeStyle = "#488d5c";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, 3); ctx.lineTo(0, 12); ctx.stroke();
+    ctx.fillStyle = "#fffcdb";
+    for (let petal = 0; petal < 5; petal++) {
+      ctx.save();
+      ctx.rotate((petal / 5) * Math.PI * 2);
+      ctx.beginPath(); ctx.ellipse(0, -5, 3, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function draw() {
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, 560, 360);
+    const sky = ctx.createLinearGradient(0, 0, 0, 360);
+    sky.addColorStop(0, "#a9e7e6");
+    sky.addColorStop(.35, "#c7edce");
+    sky.addColorStop(1, "#83c77c");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, 560, 360);
+    roundedRect(0, 0, 560, 360, 18, sky);
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 560, 360, 18);
+    ctx.clip();
+
+    ctx.fillStyle = "#ffffff62";
+    [[65, 72, 22], [83, 68, 17], [101, 73, 21], [300, 58, 18], [319, 54, 15], [336, 59, 18]].forEach(([x, y, radius]) => {
+      ctx.beginPath(); ctx.arc(x, y, radius, Math.PI, 0); ctx.fill();
+    });
+    ctx.fillStyle = "#e8d0a1";
+    ctx.beginPath();
+    ctx.moveTo(0, 204); ctx.bezierCurveTo(132, 188, 184, 255, 264, 242);
+    ctx.bezierCurveTo(362, 226, 385, 166, 560, 187);
+    ctx.lineTo(560, 260); ctx.bezierCurveTo(425, 251, 362, 303, 263, 286);
+    ctx.bezierCurveTo(162, 269, 102, 236, 0, 258); ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#fff2ce";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = "#f3dfb9";
+    ctx.beginPath();
+    ctx.moveTo(0, 211); ctx.bezierCurveTo(120, 198, 185, 265, 266, 250);
+    ctx.bezierCurveTo(379, 232, 418, 180, 560, 195);
+    ctx.lineTo(560, 245); ctx.bezierCurveTo(427, 237, 358, 291, 268, 275);
+    ctx.bezierCurveTo(163, 257, 99, 224, 0, 244); ctx.closePath();
+    ctx.fill();
+
+    for (let tuft = 0; tuft < 46; tuft++) {
+      const x = (tuft * 113 + 25) % 550;
+      const y = 68 + ((tuft * 67 + 29) % 273);
+      ctx.strokeStyle = tuft % 3 ? "#518e5c70" : "#e2f0a980";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(x, y + 3);
+      ctx.quadraticCurveTo(x - 3, y - 3, x - 4, y - 6);
+      ctx.moveTo(x + 2, y + 3);
+      ctx.quadraticCurveTo(x + 5, y - 1, x + 5, y - 5);
+      ctx.stroke();
+    }
+
+    drawTree(214, 144, .82);
+    drawTree(535, 147, .8);
+    drawTree(208, 328, .66);
+    drawFlower(235, 308, "#ff94b3", .9);
+    drawFlower(224, 319, "#ffd36d", .72);
+    drawFlower(337, 287, "#ff8ba6", .8);
+    drawFlower(346, 300, "#f9db74", .65);
+    drawFlower(536, 286, "#c398ff", .8);
+
+    ctx.fillStyle = "#517f4c";
+    ctx.beginPath(); ctx.roundRect(17, 73, 166, 185, 18); ctx.fill();
+    ctx.fillStyle = "#7a503c";
+    ctx.beginPath(); ctx.roundRect(21, 69, 158, 182, 16); ctx.fill();
+    const garden = ctx.createLinearGradient(24, 76, 174, 245);
+    garden.addColorStop(0, "#b88b55"); garden.addColorStop(1, "#8b6344");
+    ctx.fillStyle = garden;
+    ctx.beginPath(); ctx.roundRect(25, 74, 150, 171, 13); ctx.fill();
+    ctx.strokeStyle = "#dfbd7d";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#fff2cf";
+    ctx.font = "700 11px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("SUNNY LITTLE ORCHARD", 33, 89);
+    ctx.fillStyle = "#f4daac";
+    ctx.font = "9px sans-serif";
+    ctx.fillText("fresh fruit grows here", 33, 100);
+
     state.fruit.forEach(drawPlant);
 
-    roundedRect(354, 72, 174, 67, 12, "#fae7b6");
-    roundedRect(362, 78, 158, 53, 9, "#fff1ce");
-    ctx.fillStyle = "#66523d";
-    ctx.font = "700 12px sans-serif";
+    drawTree(24, 304, .77);
+    drawFlower(72, 307, "#ff7fa8", 1.1);
+    drawFlower(91, 316, "#ffe17b", .85);
+    drawFlower(185, 298, "#df9cff", .9);
+
+    ctx.fillStyle = "#00000018";
+    ctx.beginPath(); ctx.ellipse(443, 207, 100, 19, 0, 0, Math.PI * 2); ctx.fill();
+    roundedRect(357, 91, 179, 125, 13, "#82543a");
+    roundedRect(351, 84, 179, 126, 12, "#d28b54");
+    roundedRect(359, 92, 163, 110, 9, "#fff1d2");
+    ctx.fillStyle = "#fff9e8";
+    ctx.beginPath(); ctx.roundRect(371, 98, 139, 34, 6); ctx.fill();
+    ctx.fillStyle = "#417651";
+    ctx.font = "800 16px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("MEADOW MARKET", 441, 96);
-    ctx.font = "11px sans-serif";
-    ctx.fillText("Fresh fruit · 6 coins", 441, 115);
-
-    roundedRect(371, 155, 143, 57, 8, "#bc704e");
-    roundedRect(376, 158, 133, 31, 5, "#eea56e");
-    ctx.fillStyle = "#fff1c8";
-    ctx.fillRect(376, 187, 133, 8);
-    ctx.fillStyle = "#8b503f";
-    ctx.font = "700 10px sans-serif";
-    ctx.fillText("FRUIT STALL · E", 443, 177);
-    for (let fruit = 0; fruit < Math.min(state.stock, 8); fruit++) {
-      ctx.fillStyle = fruitPalette[fruit % fruitPalette.length];
-      ctx.beginPath();
-      ctx.arc(390 + (fruit % 4) * 28, 202 + Math.floor(fruit / 4) * 4, 5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    roundedRect(235, 84, 94, 29, 13, "#ffffff74");
-    ctx.fillStyle = "#5f7650";
-    ctx.font = "700 10px sans-serif";
-    ctx.fillText("MARKET LANE", 282, 103);
-    roundedRect(384, 242, 123, 14, 6, "#dfc698");
-    ctx.fillStyle = "#896d51";
+    ctx.fillText("MEADOW MARKET", 440, 114);
+    ctx.fillStyle = "#8b7153";
     ctx.font = "10px sans-serif";
-    ctx.fillText("QUEUE", 445, 253);
+    ctx.fillText("a happy little fruit shop", 440, 126);
+
+    const awningY = 136;
+    ctx.fillStyle = "#fff6dc";
+    ctx.fillRect(344, awningY, 193, 15);
+    const awning = ["#ec866d", "#fff1d2", "#e7a65a", "#fff1d2", "#e87981", "#fff1d2", "#72b982"];
+    awning.forEach((color, index) => {
+      const stripeX = 344 + index * 27.5;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(stripeX, awningY);
+      ctx.lineTo(stripeX + 27.5, awningY);
+      ctx.lineTo(stripeX + 26, awningY + 20);
+      ctx.quadraticCurveTo(stripeX + 13.5, awningY + 29, stripeX + 1, awningY + 20);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff69";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+    roundedRect(350, 163, 183, 53, 5, "#b57445");
+    roundedRect(356, 167, 171, 38, 4, "#e5aa6b");
+    ctx.fillStyle = "#fff0ce";
+    ctx.fillRect(356, 197, 171, 8);
+    ctx.strokeStyle = "#f1d497";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(361, 202); ctx.lineTo(522, 202); ctx.stroke();
+    ctx.fillStyle = "#815637";
+    ctx.font = "700 10px sans-serif";
+    ctx.fillText("FRESH PICK · 6 COINS", 441, 184);
+    for (let fruit = 0; fruit < Math.min(state.stock, 10); fruit++) {
+      const x = 373 + (fruit % 5) * 31;
+      const y = 194 - Math.floor(fruit / 5) * 7;
+      const color = fruitPalette[fruit % fruitPalette.length];
+      ctx.fillStyle = "#75493477";
+      ctx.beginPath(); ctx.ellipse(x, y + 3, 8, 3, 0, 0, Math.PI * 2); ctx.fill();
+      const glow = ctx.createRadialGradient(x - 3, y - 4, 1, x, y, 10);
+      glow.addColorStop(0, "#fff0bb"); glow.addColorStop(.35, color); glow.addColorStop(1, "#ce6e68");
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.ellipse(x, y - 1, 7, 9, fruit % 2 ? .3 : -.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#5b9b57";
+      ctx.beginPath(); ctx.ellipse(x + 3, y - 8, 4, 2, -.55, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = "#7d513e";
+    ctx.fillRect(369, 209, 6, 23);
+    ctx.fillRect(508, 209, 6, 23);
+    roundedRect(373, 221, 138, 12, 5, "#ddb77a");
+    ctx.fillStyle = "#705039";
+    ctx.font = "700 9px sans-serif";
+    ctx.fillText("PRESS E TO RESTOCK", 442, 230);
+
+    ctx.fillStyle = "#fff6de";
+    ctx.beginPath(); ctx.roundRect(255, 75, 74, 23, 11); ctx.fill();
+    ctx.fillStyle = "#54865a";
+    ctx.font = "700 9px sans-serif";
+    ctx.fillText("MARKET LANE", 292, 89);
+    ctx.fillStyle = "#f8e6c6";
+    ctx.fillRect(383, 265, 126, 3);
+    ctx.fillStyle = "#ae8253";
+    ctx.fillRect(383, 269, 126, 6);
+    ctx.fillStyle = "#6c543e";
+    ctx.font = "700 8px sans-serif";
+    ctx.fillText("HAPPY CUSTOMERS", 446, 288);
 
     state.customers.forEach(drawCustomer);
     drawPlayer();
+    drawFlower(317 + Math.sin(state.animation * 2) * 5, 126, "#fff3ab", .7);
+
+    ctx.restore();
+    roundedRect(0, 0, 560, 38, [18, 18, 0, 0], "#27354deF");
+    const hud = ctx.createLinearGradient(0, 0, 0, 38);
+    hud.addColorStop(0, "#3a4b67");
+    hud.addColorStop(1, "#26364b");
+    roundedRect(0, 0, 560, 38, [18, 18, 0, 0], hud);
+    ctx.fillStyle = "#ffdb72";
+    ctx.beginPath(); ctx.arc(20, 19, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.font = "14px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("🍌", 20, 24);
+    ctx.fillStyle = "#f8f2e4";
+    ctx.font = "700 12px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(`${state.carried} PICKED`, 37, 23);
+    ctx.fillStyle = "#a7e39c";
+    ctx.beginPath(); ctx.arc(133, 19, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText("🧺", 133, 24);
+    ctx.fillStyle = "#f8f2e4";
+    ctx.fillText(`${state.stock}/${state.capacity}`, 149, 23);
+    ctx.fillStyle = "#ffd579";
+    ctx.beginPath(); ctx.arc(204, 19, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#4d4560";
+    ctx.font = "700 12px sans-serif";
+    ctx.fillText("✦", 204, 23);
+    ctx.fillStyle = "#f8f2e4";
+    ctx.font = "700 11px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(`${state.coins} COINS`, 221, 23);
+
+    roundedRect(435, 7, 113, 24, 12, "#ffffff19");
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#e7ddff";
+    ctx.font = "700 10px sans-serif";
+    ctx.fillText(`TODAY ${state.sales}/20`, 538, 23);
+
     if (state.toastTime > 0) {
-      roundedRect(150, 316, 260, 28, 10, "#263248dd");
-      ctx.fillStyle = "#fff7e2";
-      ctx.font = "600 11px sans-serif";
+      const toastWidth = Math.min(440, Math.max(220, state.toast.length * 5.9));
+      ctx.fillStyle = "#25394b33";
+      ctx.beginPath(); ctx.roundRect(280 - toastWidth / 2, 320, toastWidth, 27, 13); ctx.fill();
+      roundedRect(280 - toastWidth / 2, 317, toastWidth, 27, 13, "#fffaf0");
+      ctx.fillStyle = "#526448";
+      ctx.font = "600 10px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(state.toast, 280, 334);
+      ctx.fillText(state.toast, 280, 334, toastWidth - 18);
     }
     const progress = state.sales >= 20 ? "Market star!" : `Shop goal: serve 20 customers · ${state.sales}/20`;
     status.textContent = `${progress} · 🧺 ${state.stock}/${state.capacity} · 🍌 ${Math.floor(state.carried)} · 🪙 ${state.coins}`;

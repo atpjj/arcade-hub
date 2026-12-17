@@ -184,7 +184,7 @@ footer { min-height: 69px; display: flex; align-items: center; justify-content: 
 .game-canvas { max-width: 100%; border: 1px solid #ffffff1a; border-radius: 8px; background: #10101a; }
 .arcade-canvas { width: min(440px,100%); height: auto; box-shadow: 0 16px 35px #08080d66; touch-action: none; }
 .market-panel { width: 100%; max-width: 560px; }
-.market-canvas { width: 100%; height: auto; overflow: hidden; border: 1px solid #ffffff22; border-radius: 12px; box-shadow: 0 16px 35px #08080d66; }
+.market-canvas { width: 100%; height: auto; overflow: hidden; border: 1px solid #ffffff22; border-radius: 12px; box-shadow: 0 18px 42px #08080d75; }
 .market-status { margin-top: 9px; color: #b6efbf; }
 .market-upgrades { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .market-upgrades .game-button { min-height: 34px; padding: 7px 10px; font-size: 10px; }
@@ -244,6 +244,7 @@ footer { min-height: 69px; display: flex; align-items: center; justify-content: 
   .game-info h3 { font-size: 12px; }
   .game-dialog:has(.market-panel) { width: calc(100% - 12px); max-height: 96vh; }
   .game-dialog:has(.market-panel) .dialog-content { padding: 14px; }
+  .game-dialog:has(.market-panel) .game-stage { padding: 10px; }
   .market-panel .game-instructions { margin-bottom: 10px; font-size: 11px; }
   .market-upgrades { display: none; }
   .market-dpad { display: grid; grid-template-columns: repeat(3,39px); grid-template-rows: repeat(2,34px); justify-content: center; gap: 4px; margin: 7px 0 0; }
