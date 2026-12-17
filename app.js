@@ -1,24 +1,24 @@
 const games = [
   { id: "snake", title: "Neon Snake", category: "Arcade", emoji: "🐍", color: "#292044", players: "1 player", rating: "4.9", popular: 99, fresh: 1, description: "One more bite. One more turn." },
   { id: "memory", title: "Memory Garden", category: "Puzzle", emoji: "🌷", color: "#38243c", players: "1 player", rating: "4.8", popular: 96, fresh: 3, description: "Find the matching pairs." },
-  { id: "tap", title: "Cosmic Clicker", category: "Casual", emoji: "🪐", color: "#202d45", players: "1 player", rating: "4.7", popular: 93, fresh: 2, description: "How fast can you tap?" },
+  { id: "market", title: "Market Meadow", category: "Casual", emoji: "🍌", color: "#234634", players: "1 player", rating: "5.0", popular: 99, fresh: 1, description: "Grow fruit, stock your stall, and build a happy little shop." },
   { id: "merge", title: "2048 Chill", category: "Brain", emoji: "🔢", color: "#39322c", players: "1 player", rating: "4.8", popular: 92, fresh: 4, description: "Slide, merge, and reach 2048." },
   { id: "tictactoe", title: "Tic Tac Toe", category: "Brain", emoji: "⭕", color: "#243444", players: "2 players", rating: "4.6", popular: 89, fresh: 10, description: "A tiny game of big strategy." },
   { id: "rps", title: "Rock Paper Scissors", category: "Casual", emoji: "✊", color: "#3d2936", players: "1 player", rating: "4.6", popular: 87, fresh: 8, description: "Settle it the classic way." },
   { id: "guess", title: "Number Ninja", category: "Puzzle", emoji: "🎯", color: "#293948", players: "1 player", rating: "4.5", popular: 83, fresh: 7, description: "Can you find the secret number?" },
   { id: "quiz", title: "Brain Spark", category: "Brain", emoji: "💡", color: "#3b3426", players: "1 player", rating: "4.7", popular: 82, fresh: 5, description: "A few fun questions for your brain." },
-  { id: "tap", title: "Button Mash", category: "Arcade", emoji: "🕹️", color: "#38253e", players: "1 player", rating: "4.4", popular: 79, fresh: 11, description: "Mash the button before time runs out." },
+  { id: "whack", title: "Garden Bonk", category: "Arcade", emoji: "🐹", color: "#38533e", players: "1 player", rating: "4.4", popular: 79, fresh: 11, description: "Bonk the pop-up garden critters before they hide." },
   { id: "memory", title: "Emoji Match", category: "Casual", emoji: "🍓", color: "#3e2633", players: "1 player", rating: "4.5", popular: 78, fresh: 9, description: "Flip cards and make a match." },
-  { id: "rps", title: "Best of Five", category: "Arcade", emoji: "🧤", color: "#322941", players: "1 player", rating: "4.3", popular: 76, fresh: 12, description: "Five rounds. One winner." },
+  { id: "breakout", title: "Prism Breaker", category: "Arcade", emoji: "🧱", color: "#39304e", players: "1 player", rating: "4.3", popular: 76, fresh: 12, description: "Bounce your way through a wall of color." },
   { id: "guess", title: "Lucky Number", category: "Casual", emoji: "🍀", color: "#253b36", players: "1 player", rating: "4.4", popular: 74, fresh: 6, description: "Take a guess and see what happens." },
   { id: "merge", title: "Number Blocks", category: "Puzzle", emoji: "🟪", color: "#2c2d49", players: "1 player", rating: "4.4", popular: 73, fresh: 14, description: "Join the tiles. Beat your best." },
   { id: "quiz", title: "Quick Quiz", category: "Brain", emoji: "🧠", color: "#3b3038", players: "1 player", rating: "4.5", popular: 71, fresh: 13, description: "How many can you get right?" },
   { id: "tictactoe", title: "Pocket XO", category: "Puzzle", emoji: "✖️", color: "#253849", players: "2 players", rating: "4.2", popular: 69, fresh: 16, description: "Challenge a friend on one board." },
   { id: "snake", title: "Garden Snake", category: "Casual", emoji: "🍎", color: "#263d32", players: "1 player", rating: "4.4", popular: 67, fresh: 15, description: "Collect fruit. Avoid your tail." },
-  { id: "tap", title: "Reflex Rocket", category: "Brain", emoji: "🚀", color: "#263848", players: "1 player", rating: "4.3", popular: 65, fresh: 18, description: "Tap the target as it appears." },
+  { id: "platformer", title: "Skybound", category: "Brain", emoji: "☁️", color: "#29425a", players: "1 player", rating: "4.3", popular: 65, fresh: 18, description: "Hop across floating islands and gather stars." },
   { id: "memory", title: "Cosmic Pairs", category: "Puzzle", emoji: "🌙", color: "#2f2c4b", players: "1 player", rating: "4.2", popular: 63, fresh: 17, description: "A little memory trip through space." },
-  { id: "rps", title: "Hand Showdown", category: "Casual", emoji: "✌️", color: "#432c37", players: "1 player", rating: "4.1", popular: 61, fresh: 20, description: "Rock, paper, scissors. Go!" },
-  { id: "guess", title: "Secret Code", category: "Brain", emoji: "🔐", color: "#303044", players: "1 player", rating: "4.3", popular: 60, fresh: 19, description: "Crack the number with a few clues." },
+  { id: "catch", title: "Berry Basket", category: "Casual", emoji: "🍓", color: "#48303b", players: "1 player", rating: "4.1", popular: 61, fresh: 20, description: "Catch the falling fruit in your little basket." },
+  { id: "bubble", title: "Bubble Bloom", category: "Brain", emoji: "🫧", color: "#293e52", players: "1 player", rating: "4.3", popular: 60, fresh: 19, description: "Pop a chain of matching bubbles before time runs out." },
   { id: "quiz", title: "Tiny Trivia", category: "Puzzle", emoji: "📚", color: "#40372c", players: "1 player", rating: "4.1", popular: 57, fresh: 21, description: "Little questions, satisfying answers." },
   { id: "merge", title: "Tile Tumble", category: "Arcade", emoji: "🎲", color: "#37304a", players: "1 player", rating: "4.2", popular: 55, fresh: 22, description: "A fresh board every time." },
   { id: "snake", title: "Pixel Trail", category: "Arcade", emoji: "🟩", color: "#263b3b", players: "1 player", rating: "4.1", popular: 52, fresh: 23, description: "Keep growing. Keep moving." },
@@ -94,7 +94,7 @@ function renderCatalog() {
 }
 
 function renderFeatured() {
-  const featured = [games[0], games[1], games[2]];
+  const featured = [games[0], games[1], games.find((game) => game.id === "breakout")];
   featuredGrid.innerHTML = featured.map((game) => `<article class="feature-card" data-title="${game.title}" tabindex="0" role="button" aria-label="Play ${game.title}">
     <span class="feature-art" aria-hidden="true">${game.emoji}</span>
     <div class="feature-info"><span class="feature-tag">${game.category} · ★ ${game.rating}</span><h3>${game.title}</h3><p>${game.description}</p></div>
@@ -168,7 +168,13 @@ function addStatus(panel) {
 }
 
 function runGame(id, panel) {
+  if (id === "market") return runMarket(panel);
   if (id === "tap") return runTap(panel);
+  if (id === "whack") return runWhack(panel);
+  if (id === "breakout") return runBreakout(panel);
+  if (id === "catch") return runFruitCatch(panel);
+  if (id === "bubble") return runBubbleBloom(panel);
+  if (id === "platformer") return runSkybound(panel);
   if (id === "guess") return runGuess(panel);
   if (id === "memory") return runMemory(panel);
   if (id === "rps") return runRps(panel);
@@ -176,6 +182,739 @@ function runGame(id, panel) {
   if (id === "quiz") return runQuiz(panel);
   if (id === "snake") return runSnake(panel);
   if (id === "merge") return runMerge(panel);
+}
+
+function runMarket(panel) {
+  setPanel(panel, "Market Meadow", "Run a tiny fruit shop! Move with WASD or arrows. Space harvests; E stocks the stall.");
+  panel.classList.add("market-panel");
+  const canvas = document.createElement("canvas");
+  canvas.className = "game-canvas market-canvas";
+  canvas.width = 560;
+  canvas.height = 360;
+  canvas.setAttribute("aria-label", "Market Meadow game board");
+  const status = addStatus(panel);
+  status.className += " market-status";
+  const upgradeRow = document.createElement("div");
+  upgradeRow.className = "market-upgrades";
+  const helperButton = makeButton("Hire a helper · 30 coins", () => {});
+  const stallButton = makeButton("Bigger stall · 45 coins", () => {}, true);
+  upgradeRow.append(helperButton, stallButton);
+  const tip = document.createElement("p");
+  tip.className = "keyboard-hint";
+  tip.textContent = "Pick ripe fruit, then visit the counter to restock. Keep the customers happy!";
+  panel.append(canvas, status, upgradeRow, tip);
+
+  const ctx = canvas.getContext("2d");
+  const tile = 40;
+  const state = {
+    player: { x: 6, y: 6, drawX: 6, drawY: 6, facing: 1 },
+    fruit: [{ x: 2, y: 2, ripe: true, grow: 0 }, { x: 3, y: 2, ripe: true, grow: 0 }, { x: 2, y: 3, ripe: true, grow: 0 }, { x: 3, y: 3, ripe: false, grow: 0 }, { x: 2, y: 4, ripe: true, grow: 0 }],
+    carried: 0,
+    stock: 3,
+    capacity: 6,
+    coins: 0,
+    sales: 0,
+    customers: [],
+    customerTimer: 1.8,
+    saleTimer: 0,
+    helper: false,
+    expanded: false,
+    toast: "Welcome! Your first customers are on their way.",
+    toastTime: 3,
+    animation: 0,
+    ended: false
+  };
+  const fruitPalette = ["#ffdc72", "#ffae6d", "#78e1be", "#ff84ad", "#a28aff"];
+  let frame = 0;
+  let lastTime = 0;
+
+  function roundedRect(x, y, width, height, radius, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x, y, width, height, radius);
+    ctx.fill();
+  }
+
+  function drawPlant(plot, index) {
+    const x = plot.x * tile + 20;
+    const y = plot.y * tile + 24;
+    ctx.fillStyle = "#183c35";
+    ctx.beginPath();
+    ctx.ellipse(x, y + 7, 17, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    for (let leaf = 0; leaf < 5; leaf++) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((leaf / 5) * Math.PI * 2);
+      ctx.fillStyle = leaf % 2 ? "#4ca76e" : "#6ac77e";
+      ctx.beginPath();
+      ctx.ellipse(0, -8, 5, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    if (plot.ripe) {
+      const color = fruitPalette[index % fruitPalette.length];
+      [[-6, -8], [5, -12], [0, -1]].forEach(([dx, dy], fruitIndex) => {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x + dx, y + dy + Math.sin(state.animation * 4 + fruitIndex) * 1.5, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#b8ec9b";
+        ctx.fillRect(x + dx, y + dy - 5, 2, 3);
+      });
+    } else {
+      ctx.fillStyle = "#a9c985";
+      ctx.beginPath();
+      ctx.arc(x, y - 2, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawCustomer(customer, index) {
+    const bob = Math.sin(state.animation * 5 + index) * 2;
+    const x = customer.x * tile + 20;
+    const y = customer.y * tile + 20 + bob;
+    ctx.fillStyle = "#16192845";
+    ctx.beginPath();
+    ctx.ellipse(x, y + 13, 11, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    roundedRect(x - 9, y - 1, 18, 15, 6, customer.color);
+    ctx.fillStyle = "#ffd7b3";
+    ctx.beginPath();
+    ctx.arc(x, y - 7, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#443248";
+    ctx.beginPath();
+    ctx.arc(x - 2, y - 8, 1, 0, Math.PI * 2);
+    ctx.arc(x + 2, y - 8, 1, 0, Math.PI * 2);
+    ctx.fill();
+    if (customer.state === "waiting") {
+      roundedRect(x - 13, y - 27, 26, 13, 6, "#fff8df");
+      ctx.fillStyle = "#6b644f";
+      ctx.font = "700 9px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(state.stock ? "🍌" : "…", x, y - 18);
+    }
+  }
+
+  function drawPlayer() {
+    const x = state.player.drawX * tile + 20;
+    const y = state.player.drawY * tile + 20;
+    const bob = Math.sin(state.animation * 9) * (Math.abs(state.player.x - state.player.drawX) + Math.abs(state.player.y - state.player.drawY) > .05 ? 2 : .5);
+    ctx.fillStyle = "#15162850";
+    ctx.beginPath();
+    ctx.ellipse(x, y + 14, 12, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    roundedRect(x - 10, y - 2 + bob, 20, 17, 6, "#9d83eb");
+    ctx.fillStyle = "#ffdab5";
+    ctx.beginPath();
+    ctx.arc(x, y - 9 + bob, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#523a4c";
+    ctx.beginPath();
+    ctx.arc(x, y - 13 + bob, 8, Math.PI, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#382e45";
+    ctx.beginPath();
+    ctx.arc(x + state.player.facing * 3, y - 9 + bob, 1.2, 0, Math.PI * 2);
+    ctx.fill();
+    if (state.carried > 0) {
+      ctx.font = "14px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("🍌".repeat(Math.min(state.carried, 3)), x, y - 27 + bob);
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    sky.addColorStop(0, "#a9e3d3");
+    sky.addColorStop(1, "#72bd91");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    for (let row = 0; row < 8; row++) {
+      for (let column = 0; column < 14; column++) {
+        const x = column * tile;
+        const y = 40 + row * tile;
+        ctx.fillStyle = (row + column) % 2 ? "#b9d99b" : "#c4dfa5";
+        ctx.fillRect(x, y, tile, tile);
+        ctx.fillStyle = "#ffffff14";
+        ctx.fillRect(x + 3, y + 3, 2, 2);
+      }
+    }
+    roundedRect(0, 0, 560, 39, 0, "#283249");
+    ctx.fillStyle = "#f9f4e8";
+    ctx.font = "700 13px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(`🍌 ${state.carried}   🧺 ${state.stock}/${state.capacity}   🪙 ${state.coins}`, 15, 25);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#d9d3f0";
+    ctx.fillText(`SOLD ${state.sales} / 20`, 545, 25);
+
+    roundedRect(20, 68, 160, 185, 15, "#3d7755");
+    roundedRect(25, 73, 150, 175, 12, "#548c5e");
+    state.fruit.forEach(drawPlant);
+
+    roundedRect(354, 72, 174, 67, 12, "#fae7b6");
+    roundedRect(362, 78, 158, 53, 9, "#fff1ce");
+    ctx.fillStyle = "#66523d";
+    ctx.font = "700 12px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("MEADOW MARKET", 441, 96);
+    ctx.font = "11px sans-serif";
+    ctx.fillText("Fresh fruit · 6 coins", 441, 115);
+
+    roundedRect(371, 155, 143, 57, 8, "#bc704e");
+    roundedRect(376, 158, 133, 31, 5, "#eea56e");
+    ctx.fillStyle = "#fff1c8";
+    ctx.fillRect(376, 187, 133, 8);
+    ctx.fillStyle = "#8b503f";
+    ctx.font = "700 10px sans-serif";
+    ctx.fillText("FRUIT STALL · E", 443, 177);
+    for (let fruit = 0; fruit < Math.min(state.stock, 8); fruit++) {
+      ctx.fillStyle = fruitPalette[fruit % fruitPalette.length];
+      ctx.beginPath();
+      ctx.arc(390 + (fruit % 4) * 28, 202 + Math.floor(fruit / 4) * 4, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    roundedRect(235, 84, 94, 29, 13, "#ffffff74");
+    ctx.fillStyle = "#5f7650";
+    ctx.font = "700 10px sans-serif";
+    ctx.fillText("MARKET LANE", 282, 103);
+    roundedRect(384, 242, 123, 14, 6, "#dfc698");
+    ctx.fillStyle = "#896d51";
+    ctx.font = "10px sans-serif";
+    ctx.fillText("QUEUE", 445, 253);
+
+    state.customers.forEach(drawCustomer);
+    drawPlayer();
+    if (state.toastTime > 0) {
+      roundedRect(150, 316, 260, 28, 10, "#263248dd");
+      ctx.fillStyle = "#fff7e2";
+      ctx.font = "600 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(state.toast, 280, 334);
+    }
+    const progress = state.sales >= 20 ? "Market star!" : `Shop goal: serve 20 customers · ${state.sales}/20`;
+    status.textContent = `${progress} · 🧺 ${state.stock}/${state.capacity} · 🍌 ${Math.floor(state.carried)} · 🪙 ${state.coins}`;
+  }
+
+  function say(message) {
+    state.toast = message;
+    state.toastTime = 2.4;
+  }
+
+  function move(dx, dy) {
+    if (state.ended) return;
+    const x = Math.max(0, Math.min(13, state.player.x + dx));
+    const y = Math.max(0, Math.min(7, state.player.y + dy));
+    if (x === state.player.x && y === state.player.y) return;
+    state.player.x = x;
+    state.player.y = y;
+    state.player.facing = dx || state.player.facing;
+    const ripe = state.fruit.find((plot) => plot.x === x && plot.y === y && plot.ripe);
+    if (ripe) {
+      if (state.carried < 5) {
+        ripe.ripe = false;
+        ripe.grow = 5;
+        state.carried += 1;
+        say("Fresh fruit picked! Head to the stall to stock it.");
+      } else say("Your basket is full — stock the stall first!");
+    }
+  }
+
+  function interact() {
+    const nearStall = Math.abs(state.player.x - 10) <= 1 && Math.abs(state.player.y - 3) <= 1;
+    if (!nearStall) {
+      say("Move beside the fruit stall to stock it.");
+      return;
+    }
+    if (state.carried === 0) {
+      say("Your basket is empty. Pick ripe fruit in the garden!");
+      return;
+    }
+    const added = Math.min(state.carried, state.capacity - state.stock);
+    if (added <= 0) {
+      say("The stall is full. A bigger stall adds more space.");
+      return;
+    }
+    state.stock += added;
+    state.carried -= added;
+    say(`Stall restocked with ${added} fresh ${added === 1 ? "fruit" : "fruits"}!`);
+  }
+
+  function handleKey(event) {
+    const key = event.key.toLowerCase();
+    const directions = {
+      arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1],
+      arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0]
+    };
+    if (directions[key]) {
+      event.preventDefault();
+      move(...directions[key]);
+    } else if (key === "e") {
+      event.preventDefault();
+      interact();
+    } else if (event.code === "Space" || key === " " || key === "spacebar") {
+      event.preventDefault();
+      const ripe = state.fruit.find((plot) => Math.abs(plot.x - state.player.x) + Math.abs(plot.y - state.player.y) <= 1 && plot.ripe);
+      if (ripe && state.carried < 5) {
+        ripe.ripe = false; ripe.grow = 5; state.carried += 1;
+        say("Picked a ripe fruit!");
+      } else say("Walk up to a ripe plant to harvest.");
+    }
+  }
+
+  function upgrade(kind) {
+    if (kind === "helper") {
+      if (state.helper) return say("Your garden helper is already on the team!");
+      if (state.coins < 30) return say("The garden helper costs 30 coins. Make a few more sales!");
+      state.coins -= 30; state.helper = true;
+      helperButton.textContent = "✓ Garden helper hired";
+      helperButton.disabled = true;
+      say("A garden helper joined! They harvest and restock for you.");
+    } else {
+      if (state.expanded) return say("Your fruit stall is already expanded!");
+      if (state.coins < 45) return say("A bigger stall costs 45 coins. Keep serving customers!");
+      state.coins -= 45; state.capacity += 6; state.expanded = true;
+      stallButton.textContent = "✓ Bigger stall built";
+      stallButton.disabled = true;
+      say("Stall expanded! It can hold more fresh fruit.");
+    }
+  }
+  helperButton.addEventListener("click", () => upgrade("helper"));
+  stallButton.addEventListener("click", () => upgrade("stall"));
+
+  const dpad = document.createElement("div");
+  dpad.className = "market-dpad";
+  [["↑", 0, -1], ["←", -1, 0], ["↓", 0, 1], ["→", 1, 0]].forEach(([label, dx, dy]) => {
+    const button = makeButton(label, () => move(dx, dy), true);
+    button.setAttribute("aria-label", `Move ${label}`);
+    dpad.append(button);
+  });
+  const stockButton = makeButton("Stock stall", interact);
+  stockButton.classList.add("market-stock-button");
+  panel.append(dpad, stockButton);
+
+  function tick(time) {
+    const delta = Math.min((time - lastTime) / 1000 || 0, .05);
+    lastTime = time;
+    state.animation += delta;
+    state.toastTime -= delta;
+    state.player.drawX += (state.player.x - state.player.drawX) * Math.min(delta * 12, 1);
+    state.player.drawY += (state.player.y - state.player.drawY) * Math.min(delta * 12, 1);
+    state.fruit.forEach((plot) => {
+      if (!plot.ripe) {
+        plot.grow -= delta;
+        if (plot.grow <= 0) plot.ripe = true;
+      }
+    });
+    state.customerTimer -= delta;
+    if (state.customerTimer <= 0 && state.customers.length < 4) {
+      state.customers.push({
+        x: 12, y: 5 + (state.customers.length % 3), wait: 0, state: "walking",
+        color: ["#ec7790", "#78a8e1", "#e7ae5e", "#8b79c9"][Math.floor(Math.random() * 4)]
+      });
+      state.customerTimer = 4;
+    }
+    const first = state.customers[0];
+    if (first) {
+      if (first.state === "walking") {
+        first.x += (10.4 - first.x) * Math.min(delta * 2, 1);
+        first.y += (4.4 - first.y) * Math.min(delta * 2, 1);
+        if (Math.abs(first.x - 10.4) < .12) first.state = "waiting";
+      } else if (state.stock > 0) {
+        state.saleTimer += delta;
+        if (state.saleTimer > 1.6) {
+          state.saleTimer = 0;
+          state.stock -= 1;
+          state.coins += 6;
+          state.sales += 1;
+          say("Lovely! A customer bought fresh fruit · +6 coins");
+          state.customers.shift();
+        }
+      } else {
+        first.wait += delta;
+        if (first.wait > 13) {
+          state.customers.shift();
+          say("A customer left. Stock your stall to keep the queue happy.");
+        }
+      }
+    } else state.saleTimer = 0;
+    if (state.helper) {
+      state.customerTimer -= delta * .35;
+      state.carried = Math.min(state.carried + delta * .45, 5);
+      if (state.stock < state.capacity && state.carried >= 1.9) {
+        state.carried -= 1;
+        state.stock += 1;
+      }
+    }
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+
+  window.addEventListener("keydown", handleKey);
+  frame = requestAnimationFrame(tick);
+  gameCleanup = () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener("keydown", handleKey);
+  };
+}
+
+function runWhack(panel) {
+  setPanel(panel, "Garden Bonk", "Catch the cheeky critters! Tap them before they pop back underground.");
+  const board = document.createElement("div");
+  board.className = "whack-grid";
+  const status = addStatus(panel);
+  let score = 0;
+  let active = -1;
+  let timeLeft = 25;
+  let ticker;
+  const holes = Array.from({ length: 9 }, (_, index) => {
+    const hole = document.createElement("button");
+    hole.className = "whack-hole";
+    hole.setAttribute("aria-label", `Garden hole ${index + 1}`);
+    hole.innerHTML = '<span class="hole-dirt"></span><span class="hole-critter">🐹</span>';
+    hole.addEventListener("click", () => {
+      if (index !== active) return;
+      score += 1;
+      status.textContent = `Score ${score} · ${timeLeft}s`;
+      hole.classList.remove("popped");
+      active = -1;
+    });
+    board.append(hole);
+    return hole;
+  });
+  const start = makeButton("Start garden patrol", () => {
+    start.disabled = true;
+    active = -1;
+    ticker = setInterval(() => {
+      timeLeft -= 1;
+      status.textContent = `Score ${score} · ${timeLeft}s`;
+      if (timeLeft <= 0) {
+        clearInterval(ticker);
+        holes.forEach((hole) => hole.classList.remove("popped"));
+        status.textContent = `Time! You bonked ${score} critters.`;
+        start.disabled = false;
+        start.textContent = "Play again";
+        return;
+      }
+      holes.forEach((hole) => hole.classList.remove("popped"));
+      active = Math.floor(Math.random() * holes.length);
+      holes[active].classList.add("popped");
+    }, 750);
+  });
+  panel.append(board, start);
+  status.textContent = "Score 0 · 25s";
+  gameCleanup = () => clearInterval(ticker);
+}
+
+function runBreakout(panel) {
+  setPanel(panel, "Prism Breaker", "Move your mouse or use ← → to steer. Click the board to launch the ball.");
+  const canvas = document.createElement("canvas");
+  canvas.className = "game-canvas arcade-canvas";
+  canvas.width = 440; canvas.height = 290;
+  const status = addStatus(panel);
+  status.className += " score-line";
+  const ctx = canvas.getContext("2d");
+  const paddle = { x: 187, y: 263, width: 66, height: 11 };
+  const ball = { x: 220, y: 245, dx: 2.8, dy: -3.2, radius: 7, launched: false };
+  const colors = ["#ff84ad", "#ffbd73", "#ffdc72", "#78e1be", "#91b9ff", "#b59aff"];
+  const bricks = [];
+  let score = 0; let lives = 3; let running = true; let frame = 0;
+  for (let row = 0; row < 5; row++) for (let column = 0; column < 8; column++) bricks.push({ x: 18 + column * 51, y: 35 + row * 25, alive: true, color: colors[row] });
+
+  function draw() {
+    const gradient = ctx.createLinearGradient(0, 0, 440, 290);
+    gradient.addColorStop(0, "#18182b"); gradient.addColorStop(1, "#202039");
+    ctx.fillStyle = gradient; ctx.fillRect(0, 0, 440, 290);
+    ctx.fillStyle = "#ffffff09";
+    for (let i = 0; i < 36; i++) {
+      const x = (i * 73 + 19) % 440; const y = (i * 41 + 13) % 290;
+      ctx.beginPath(); ctx.arc(x, y, i % 3 ? 1 : 2, 0, Math.PI * 2); ctx.fill();
+    }
+    bricks.forEach((brick) => {
+      if (!brick.alive) return;
+      roundedBrick(brick.x, brick.y, 45, 16, brick.color);
+    });
+    const glow = ctx.createLinearGradient(paddle.x, 0, paddle.x + paddle.width, 0);
+    glow.addColorStop(0, "#a48aff"); glow.addColorStop(1, "#78e1be");
+    roundedBrick(paddle.x, paddle.y, paddle.width, paddle.height, glow);
+    ctx.shadowColor = "#ffdc72"; ctx.shadowBlur = 16;
+    ctx.fillStyle = "#fff1bc"; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+    status.textContent = `Score ${score}  ·  ${"♥".repeat(lives)}${"♡".repeat(3 - lives)}`;
+    if (!ball.launched) {
+      ctx.fillStyle = "#ffffffa8"; ctx.font = "12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("CLICK TO LAUNCH", 220, 235);
+    }
+  }
+
+  function roundedBrick(x, y, width, height, color) {
+    ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(x, y, width, height, 5); ctx.fill();
+    ctx.fillStyle = "#ffffff35"; ctx.fillRect(x + 5, y + 3, width - 10, 2);
+  }
+
+  function step() {
+    if (!running) return;
+    frame = requestAnimationFrame(step);
+    if (ball.launched) {
+      ball.x += ball.dx; ball.y += ball.dy;
+      if (ball.x < ball.radius || ball.x > 440 - ball.radius) ball.dx *= -1;
+      if (ball.y < ball.radius) ball.dy *= -1;
+      if (ball.dy > 0 && ball.y + ball.radius >= paddle.y && ball.y < paddle.y + paddle.height && ball.x > paddle.x - 4 && ball.x < paddle.x + paddle.width + 4) {
+        const hit = (ball.x - (paddle.x + paddle.width / 2)) / (paddle.width / 2);
+        ball.dx = hit * 4.2;
+        ball.dy = -Math.max(2.6, Math.sqrt(19 - ball.dx * ball.dx));
+        ball.y = paddle.y - ball.radius;
+      }
+      const brick = bricks.find((item) => item.alive && ball.x >= item.x - ball.radius && ball.x <= item.x + 45 + ball.radius && ball.y >= item.y - ball.radius && ball.y <= item.y + 16 + ball.radius);
+      if (brick) {
+        brick.alive = false; ball.dy *= -1; score += 10;
+      }
+      if (ball.y > 300) {
+        lives -= 1;
+        if (lives <= 0) {
+          running = false; status.textContent = `Game over · Final score ${score}`;
+        } else {
+          ball.x = paddle.x + paddle.width / 2; ball.y = paddle.y - 10; ball.launched = false;
+        }
+      }
+      if (bricks.every((item) => !item.alive)) {
+        bricks.forEach((item) => { item.alive = true; });
+        ball.dy = -Math.abs(ball.dy); score += 100;
+      }
+    }
+    draw();
+  }
+  function movePaddle(x) { paddle.x = Math.max(0, Math.min(440 - paddle.width, x - paddle.width / 2)); }
+  function pointer(event) {
+    const bounds = canvas.getBoundingClientRect();
+    movePaddle((event.clientX - bounds.left) * canvas.width / bounds.width);
+  }
+  function keydown(event) {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      paddle.x = Math.max(0, Math.min(440 - paddle.width, paddle.x + (event.key === "ArrowLeft" ? -24 : 24)));
+    }
+    if (event.code === "Space" && !ball.launched && running) { event.preventDefault(); ball.launched = true; }
+  }
+  function launch() { if (running) ball.launched = true; }
+  canvas.addEventListener("pointermove", pointer);
+  canvas.addEventListener("click", launch);
+  window.addEventListener("keydown", keydown);
+  panel.append(canvas);
+  frame = requestAnimationFrame(step);
+  gameCleanup = () => { running = false; cancelAnimationFrame(frame); canvas.removeEventListener("pointermove", pointer); canvas.removeEventListener("click", launch); window.removeEventListener("keydown", keydown); };
+}
+
+function runFruitCatch(panel) {
+  setPanel(panel, "Berry Basket", "Move your basket with your mouse or ← →. Catch fruit; dodge the grumpy weeds!");
+  const canvas = document.createElement("canvas");
+  canvas.className = "game-canvas arcade-canvas";
+  canvas.width = 400; canvas.height = 290;
+  const status = addStatus(panel);
+  status.className += " score-line";
+  const ctx = canvas.getContext("2d");
+  const basket = { x: 180, y: 250, width: 48, height: 24 };
+  const falling = [];
+  const colors = ["#ff84ad", "#ffdc72", "#78e1be", "#ffad74", "#af98ff"];
+  let score = 0; let misses = 0; let spawn = 0; let last = 0; let running = true; let frame = 0;
+  function draw() {
+    const bg = ctx.createLinearGradient(0, 0, 0, 290);
+    bg.addColorStop(0, "#172d4a"); bg.addColorStop(1, "#315578");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, 400, 290);
+    for (let star = 0; star < 36; star++) {
+      ctx.fillStyle = `rgba(255,255,255,${.18 + (star % 4) * .1})`;
+      ctx.beginPath(); ctx.arc((star * 97) % 400, (star * 53) % 200, star % 5 === 0 ? 2 : 1, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = "#43815d"; ctx.fillRect(0, 276, 400, 14);
+    falling.forEach((fruit) => {
+      ctx.font = "25px sans-serif"; ctx.textAlign = "center"; ctx.fillText(fruit.bad ? "🌵" : fruit.icon, fruit.x, fruit.y);
+    });
+    ctx.fillStyle = "#ffca72"; ctx.beginPath(); ctx.roundRect(basket.x, basket.y, basket.width, basket.height, [4, 4, 13, 13]); ctx.fill();
+    ctx.fillStyle = "#f8e6bd"; ctx.fillRect(basket.x - 3, basket.y, basket.width + 6, 4);
+    status.textContent = `Fruit ${score}  ·  Misses ${misses}/5`;
+  }
+  function step(time) {
+    if (!running) return;
+    const delta = Math.min((time - last) / 1000 || 0, .04); last = time;
+    spawn += delta;
+    if (spawn > .72) {
+      falling.push({ x: 20 + Math.random() * 360, y: -15, speed: 90 + Math.random() * 80, icon: ["🍓", "🍊", "🍋", "🍐", "🍎"][Math.floor(Math.random() * 5)], bad: Math.random() < .15 });
+      spawn = 0;
+    }
+    falling.forEach((fruit) => {
+      fruit.y += fruit.speed * delta;
+      if (fruit.y > basket.y && fruit.y < basket.y + basket.height + 12 && fruit.x > basket.x - 8 && fruit.x < basket.x + basket.width + 8) {
+        if (fruit.bad) misses += 1; else score += 1;
+        fruit.y = 400;
+      } else if (fruit.y > 290) {
+        if (!fruit.bad) misses += 1;
+        fruit.y = 400;
+      }
+    });
+    for (let i = falling.length - 1; i >= 0; i--) if (falling[i].y > 350) falling.splice(i, 1);
+    if (misses >= 5) { running = false; status.textContent = `Garden closed · You caught ${score} fruit`; draw(); return; }
+    draw();
+    frame = requestAnimationFrame(step);
+  }
+  function move(event) {
+    if (event.type === "pointermove") {
+      const bounds = canvas.getBoundingClientRect();
+      basket.x = Math.max(0, Math.min(400 - basket.width, (event.clientX - bounds.left) * 400 / bounds.width - basket.width / 2));
+    } else {
+      basket.x = Math.max(0, Math.min(400 - basket.width, basket.x + (event.key === "ArrowLeft" ? -23 : 23)));
+    }
+  }
+  canvas.addEventListener("pointermove", move);
+  const keyHandler = (event) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); move(event); }
+  };
+  window.addEventListener("keydown", keyHandler);
+  frame = requestAnimationFrame(step);
+  gameCleanup = () => { running = false; cancelAnimationFrame(frame); canvas.removeEventListener("pointermove", move); window.removeEventListener("keydown", keyHandler); };
+  panel.append(canvas);
+}
+
+function runBubbleBloom(panel) {
+  setPanel(panel, "Bubble Bloom", "Match the glowing color! Clear as many bubbles as you can in 20 seconds.");
+  const palette = [{ name: "pink", icon: "✿", color: "#ff84ad" }, { name: "mint", icon: "❋", color: "#78e1be" }, { name: "sun", icon: "✦", color: "#ffdc72" }, { name: "lilac", icon: "✧", color: "#a28aff" }];
+  const grid = document.createElement("div");
+  grid.className = "bubble-grid";
+  const status = addStatus(panel);
+  const target = document.createElement("div");
+  target.className = "bubble-target";
+  let wanted = palette[Math.floor(Math.random() * palette.length)];
+  let score = 0; let timeLeft = 0; let timer;
+  function nextTarget() {
+    wanted = palette[Math.floor(Math.random() * palette.length)];
+    target.innerHTML = `POP THE <strong style="color:${wanted.color}">${wanted.name.toUpperCase()}</strong> BLOOMS ${wanted.icon}`;
+  }
+  target.className = "bubble-target";
+  const cells = Array.from({ length: 20 }, () => {
+    const bubble = document.createElement("button");
+    bubble.className = "bubble-cell";
+    const flower = palette[Math.floor(Math.random() * palette.length)];
+    bubble.dataset.kind = flower.name;
+    bubble.textContent = flower.icon;
+    bubble.disabled = true;
+    bubble.style.setProperty("--bubble-color", flower.color);
+    bubble.setAttribute("aria-label", `${flower.name} bubble`);
+    bubble.addEventListener("click", () => {
+      if (timeLeft <= 0) return;
+      if (bubble.dataset.kind === wanted.name) {
+        score += 1; status.textContent = `Bloom score ${score} · ${timeLeft}s`;
+        bubble.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(1.7)", opacity: 0 }], { duration: 180 });
+        const flower2 = palette[Math.floor(Math.random() * palette.length)];
+        bubble.dataset.kind = flower2.name; bubble.textContent = flower2.icon;
+        bubble.style.setProperty("--bubble-color", flower2.color);
+        nextTarget();
+      } else {
+        score = Math.max(0, score - 1); status.textContent = `Wrong color! Score ${score} · ${timeLeft}s`;
+        bubble.classList.add("bubble-wrong"); setTimeout(() => bubble.classList.remove("bubble-wrong"), 250);
+      }
+    });
+    grid.append(bubble);
+    return bubble;
+  });
+  nextTarget();
+  status.textContent = "Ready when you are!";
+  const start = makeButton("Start blooming", begin);
+  function begin() {
+    clearInterval(timer);
+    score = 0;
+    timeLeft = 20;
+    cells.forEach((bubble) => { bubble.disabled = false; });
+    status.textContent = `Bloom score 0 · ${timeLeft}s`;
+    start.disabled = true;
+    start.textContent = "Blooming…";
+    timer = setInterval(() => {
+      timeLeft -= 1; status.textContent = `Bloom score ${score} · ${timeLeft}s`;
+      if (timeLeft <= 0) {
+        clearInterval(timer); cells.forEach((bubble) => { bubble.disabled = true; });
+        status.textContent = `Time! You grew a bloom score of ${score}.`;
+        start.textContent = "Play again"; start.disabled = false;
+      }
+    }, 1000);
+  }
+  panel.append(target, grid, start);
+  gameCleanup = () => clearInterval(timer);
+}
+
+function runSkybound(panel) {
+  setPanel(panel, "Skybound", "Move with ← → or A/D. Press Space or ↑ to jump. Gather stars and reach the flag!");
+  const canvas = document.createElement("canvas");
+  canvas.className = "game-canvas arcade-canvas";
+  canvas.width = 440; canvas.height = 280;
+  const status = addStatus(panel);
+  status.className += " score-line";
+  const ctx = canvas.getContext("2d");
+  const platforms = [{ x: 0, y: 255, width: 110 }, { x: 140, y: 215, width: 88 }, { x: 258, y: 175, width: 82 }, { x: 360, y: 132, width: 80 }];
+  const stars = [{ x: 180, y: 189, found: false }, { x: 297, y: 149, found: false }, { x: 399, y: 106, found: false }];
+  const player = { x: 35, y: 210, vx: 0, vy: 0, grounded: false };
+  const keys = new Set();
+  let won = false; let frame = 0; let last = 0;
+  function draw() {
+    const sky = ctx.createLinearGradient(0, 0, 0, 280);
+    sky.addColorStop(0, "#283b73"); sky.addColorStop(1, "#a182cd");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, 440, 280);
+    for (let i = 0; i < 36; i++) {
+      ctx.fillStyle = "#fff9";
+      ctx.beginPath(); ctx.arc((i * 89) % 440, (i * 51) % 220, i % 5 === 0 ? 2 : 1, 0, Math.PI * 2); ctx.fill();
+    }
+    platforms.forEach((platform) => {
+      ctx.fillStyle = "#4a4270"; ctx.beginPath(); ctx.roundRect(platform.x, platform.y, platform.width, 16, 8); ctx.fill();
+      ctx.fillStyle = "#79d6b1"; ctx.beginPath(); ctx.roundRect(platform.x, platform.y - 5, platform.width, 10, 6); ctx.fill();
+    });
+    stars.forEach((star) => {
+      if (star.found) return;
+      ctx.fillStyle = "#ffdf76"; ctx.shadowColor = "#ffe68d"; ctx.shadowBlur = 12;
+      ctx.font = "22px sans-serif"; ctx.textAlign = "center"; ctx.fillText("✦", star.x, star.y); ctx.shadowBlur = 0;
+    });
+    ctx.fillStyle = "#ff84ad"; ctx.fillRect(418, 88, 3, 44);
+    ctx.fillStyle = "#ffdc72"; ctx.beginPath(); ctx.moveTo(420, 88); ctx.lineTo(438, 96); ctx.lineTo(420, 104); ctx.fill();
+    ctx.fillStyle = "#ffe1bf"; ctx.beginPath(); ctx.arc(player.x + 10, player.y + 8, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#a28aff"; ctx.beginPath(); ctx.roundRect(player.x, player.y + 14, 20, 15, 6); ctx.fill();
+    ctx.fillStyle = "#4e436a"; ctx.beginPath(); ctx.arc(player.x + 13, player.y + 7, 1.5, 0, Math.PI * 2); ctx.fill();
+    const count = stars.filter((star) => star.found).length;
+    status.textContent = won ? `Island reached! All ${count} stars collected ✨` : `Stars ${count}/3 · Find the flag!`;
+  }
+  function step(time) {
+    if (won) { draw(); return; }
+    const delta = Math.min((time - last) / 1000 || .016, .04); last = time;
+    const previousBottom = player.y + 29;
+    if (keys.has("ArrowLeft") || keys.has("a")) player.vx = -125;
+    else if (keys.has("ArrowRight") || keys.has("d")) player.vx = 125;
+    else player.vx *= .8;
+    player.x = Math.max(0, Math.min(420, player.x + player.vx * delta));
+    player.vy = Math.min(player.vy + 430 * delta, 300);
+    player.y += player.vy * delta;
+    player.grounded = false;
+    platforms.forEach((platform) => {
+      if (player.vy >= 0 && previousBottom <= platform.y && player.y + 29 >= platform.y && player.x + 18 > platform.x && player.x + 2 < platform.x + platform.width) {
+        player.y = platform.y - 29; player.vy = 0; player.grounded = true;
+      }
+    });
+    stars.forEach((star) => {
+      if (Math.abs(player.x + 10 - star.x) < 18 && Math.abs(player.y + 12 - star.y) < 23) star.found = true;
+    });
+    if (player.y > 290) { player.x = 35; player.y = 210; player.vx = 0; player.vy = 0; }
+    if (player.x > 406 && player.y < 140) won = true;
+    draw();
+    frame = requestAnimationFrame(step);
+  }
+  function keydown(event) {
+    if (["ArrowLeft", "ArrowRight", "ArrowUp", " "].includes(event.key)) event.preventDefault();
+    keys.add(event.key);
+    if ((event.code === "Space" || event.key === "ArrowUp" || event.key.toLowerCase() === "w") && player.grounded) player.vy = -260;
+  }
+  function keyup(event) { keys.delete(event.key); }
+  window.addEventListener("keydown", keydown);
+  window.addEventListener("keyup", keyup);
+  frame = requestAnimationFrame(step);
+  gameCleanup = () => { cancelAnimationFrame(frame); window.removeEventListener("keydown", keydown); window.removeEventListener("keyup", keyup); };
+  panel.append(canvas);
 }
 
 function runTap(panel) {
