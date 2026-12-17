@@ -36,7 +36,7 @@
   var ttl = h('span');
   var cl = h('button', 'ad-c', '✕');
   var fr = document.createElement('iframe');
-  fr.setAttribute('sandbox', 'allow-scripts allow-pointer-lock allow-forms allow-modals allow-popups');
+  fr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-modals allow-popups allow-downloads');
   fr.setAttribute('allow', 'autoplay; fullscreen; gamepad');
   fr.setAttribute('title', 'Game');
   cl.onclick = function () {
