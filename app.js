@@ -1,6 +1,5 @@
 const games = [
   { id: "tabletennis", title: "Table Tennis Ultimate Tournament", category: "Arcade", emoji: "🏓", color: "#254f70", players: "1 player", rating: "4.8", popular: 98, fresh: 1, description: "Step up to the table and serve your way to the finals." },
-  { id: "monkeymart", title: "Monkey Mart", category: "Arcade", emoji: "🍌", color: "#355c39", players: "1 player", rating: "4.9", popular: 100, fresh: 0, description: "Grow your little shop and keep the customers smiling." },
   { id: "snake", title: "Neon Snake", category: "Arcade", emoji: "🐍", color: "#292044", players: "1 player", rating: "4.9", popular: 99, fresh: 1, description: "One more bite. One more turn." },
   { id: "memory", title: "Memory Garden", category: "Puzzle", emoji: "🌷", color: "#38243c", players: "1 player", rating: "4.8", popular: 96, fresh: 3, description: "Find the matching pairs." },
   { id: "market", title: "Market Meadow", category: "Casual", emoji: "🍌", color: "#234634", players: "1 player", rating: "5.0", popular: 99, fresh: 1, description: "Grow fruit, stock your stall, and build a happy little shop." },
@@ -96,7 +95,7 @@ function renderCatalog() {
 }
 
 function renderFeatured() {
-  const featured = [games.find((game) => game.id === "monkeymart"), games.find((game) => game.id === "market"), games.find((game) => game.id === "tabletennis")];
+  const featured = [games.find((game) => game.id === "market"), games.find((game) => game.id === "tabletennis"), games.find((game) => game.id === "breakout")];
   featuredGrid.innerHTML = featured.map((game) => `<article class="feature-card" data-title="${game.title}" tabindex="0" role="button" aria-label="Play ${game.title}">
     <span class="feature-art" aria-hidden="true">${game.emoji}</span>
     <div class="feature-info"><span class="feature-tag">${game.category} · ★ ${game.rating}</span><h3>${game.title}</h3><p>${game.description}</p></div>
@@ -214,13 +213,17 @@ function runEmbeddedGame(panel, game) {
   frame.title = `${game.title} game`;
   frame.src = game.url;
   frame.referrerPolicy = "no-referrer";
-  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-pointer-lock allow-fullscreen");
+  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-pointer-lock");
   frame.allowFullscreen = true;
   frame.setAttribute("allow", "fullscreen; gamepad");
 
   const credit = document.createElement("p");
   credit.className = "game-credit";
   credit.textContent = game.credit;
+  frame.addEventListener("load", () => {
+    const instruction = panel.querySelector(".game-instructions");
+    if (instruction) instruction.textContent = "Game loaded — use the controls shown inside.";
+  });
   panel.append(frame, credit);
   gameCleanup = () => {
     frame.src = "about:blank";
